@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TNGSRP — Tamil Nadu Government Services Recruitment Portal | Home</title>
+  <link href="assets/vendor/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/css/portal.css" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/demo/demo.css"></head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- 3D Gradient Blur Orbs Background -->
+  <div class="tn-orb-bg" aria-hidden="true">
+    <span class="tn-orb tn-orb--navy" data-depth="18"></span>
+    <span class="tn-orb tn-orb--gold" data-depth="-24"></span>
+    <span class="tn-orb tn-orb--ice" data-depth="12"></span>
+  </div>
+
+
+
+  <!-- Watermark Layer -->
+  <div class="bg-watermark-wrap" aria-hidden="true">
+    <img src="assets/img/sec.jpg" alt="" class="bg-sec" />
+  </div>
+
+  <!-- Top Utility Bar -->
+  <div class="utility-bar py-1 px-3 text-white no-print">
+    <div class="container-xl d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-2 small">
+        <i class="bi bi-building-check" aria-hidden="true"></i>
+        <span>Government of Tamil Nadu · தமிழ்நாடு அரசு</span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <span class="small d-none d-sm-inline">Helpline: <strong>1800-599-1500</strong></span>
+        <button type="button" class="btn btn-sm" id="btnContrast" aria-pressed="false" title="Toggle High Contrast">
+          <i class="bi bi-circle-half" aria-hidden="true"></i> Contrast
+        </button>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Language switch">
+          <button type="button" class="btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="btn" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Official Government Header -->
+  <header class="gov-header py-3 px-3">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3">
+      <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+        <img src="assets/img/tn_logo.png" class="logo" alt="Government of Tamil Nadu Emblem" width="54" height="54" />
+        <div class="lh-sm">
+          <div class="gov-title-ta" lang="ta">தமிழ்நாடு அரசுப் பணியாளர் சேர்ப்பு இணையதளம்</div>
+          <div class="gov-title-en">Tamil Nadu Government Services Recruitment Portal</div>
+          <div class="text-secondary">Unified Online Recruitment &amp; One-Time Registration (OTR) Portal</div>
+        </div>
+      </a>
+
+      <div class="header-tools d-flex align-items-center gap-2">
+        <a href="otr_updated/register.html" class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-person-plus me-1" aria-hidden="true"></i>New OTR Registration
+        </a>
+        <a href="jobs.html" class="btn btn-sm btn-gold">
+          <i class="bi bi-briefcase-fill me-1" aria-hidden="true"></i>Login
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Sticky Glass Navigation -->
+  <nav class="main-nav sticky-top no-print" aria-label="Primary Navigation">
+    <div class="container-xl d-flex flex-wrap align-items-center justify-content-between">
+      <ul class="nav">
+        <li class="nav-item">
+          <a class="nav-link active" href="index.html" aria-current="page">
+            <i class="bi bi-house-door me-1" aria-hidden="true"></i>Home
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="jobs.html">
+            <i class="bi bi-megaphone me-1" aria-hidden="true"></i>Active Recruitments
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="otr_updated/index.html">
+            <i class="bi bi-person-vcard me-1" aria-hidden="true"></i>One-Time Registration (OTR)
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="jobs.html#apps">
+            <i class="bi bi-folder-check me-1" aria-hidden="true"></i>My Applications
+          </a>
+        </li>
+      </ul>
+      <a href="admin/admin.html" class="nav-link small text-white-50 d-none d-md-inline-flex align-items-center gap-1">
+        <i class="bi bi-shield-lock" aria-hidden="true"></i>Officials Workspace
+      </a>
+    </div>
+  </nav>
+
+  <!-- Main Landing Content -->
+  <main id="main-content" class="container-xl py-4">
+
+    <!-- Dramatic 3D Hero Section -->
+    <section class="tn-hero mb-4" aria-labelledby="hero-heading">
+      <div>
+        <div class="tn-live-pill">
+          <span class="tn-live-dot" aria-hidden="true"></span>
+          <span>Official Recruitment Gateway</span>
+        </div>
+
+        <h1 id="hero-heading" class="tn-hero-h1">
+          Transparent, Merit-Based Recruitment for <span class="gold">Tamil Nadu Government Services</span>
+        </h1>
+
+        <p class="tn-hero-desc">
+          Welcome to the centralized recruitment portal of the <strong>Tamil Nadu Government Services Recruitment Portal</strong>.
+          Explore active notifications of departments &amp; complete your
+          One-Time Registration (OTR), submit online applications, and download acknowledgement slips from a single window.
+        </p>
+
+        <!-- Primary CTA Buttons -->
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+          <a href="jobs.html" class="btn btn-gold btn-lg px-4 shadow">
+            <i class="bi bi-megaphone-fill me-2" aria-hidden="true"></i>View Job Notifications
+            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+          </a>
+          <a href="otr_updated/register.html" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-person-badge me-2" aria-hidden="true"></i>Register OTR Profile
+          </a>
+        </div>
+
+        <div class="tn-trust-row">
+          <span><i class="bi bi-shield-check text-warning" aria-hidden="true"></i> Unified OTR Profile</span>
+          <span><i class="bi bi-file-earmark-pdf text-warning" aria-hidden="true"></i> Official Notification PDFs</span>
+          <span><i class="bi bi-qr-code-scan text-warning" aria-hidden="true"></i> Instant QR Acknowledgement</span>
+        </div>
+      </div>
+
+      <!-- Right 3D Stage Card: Direct Portal Action Card -->
+      <div class="hero-stage-card">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <span class="badge text-bg-warning text-dark fw-bold">RECRUITMENT PORTAL</span>
+          <span class="small text-white-50 font-monospace">TNGSRP · CHENNAI</span>
+        </div>
+
+        <h2 class="h5 fw-bold text-white mb-1">Apply Online in 4 Simple Steps</h2>
+        <p class="small text-white-50 mb-3">
+          Browse open notifications, review post preferences, upload certificates, and track your application status in real time.
+        </p>
+
+        <div class="stage-id-box">
+          <div>
+            <div class="small text-white-50">Direct Access</div>
+            <div class="fw-bold text-white">Published Job Notifications</div>
+          </div>
+          <a href="jobs.html" class="btn btn-sm btn-gold">
+            Open <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <div class="d-grid gap-2 mt-3">
+          <a href="jobs.html" class="btn btn-primary w-100 py-2">
+            <i class="bi bi-search me-2" aria-hidden="true"></i>Browse Open Notifications
+          </a>
+          <a href="jobs.html#apps" class="btn btn-outline-light btn-sm w-100">
+            <i class="bi bi-clock-history me-1" aria-hidden="true"></i>Track Submitted Applications
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlapping 4-Card Floating KPI Strip -->
+    <section class="floating-stats" aria-label="Portal Highlights">
+      <div class="stat-clay-tile">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-3 p-2 bg-ice text-navy"><i class="bi bi-shield-shaded fs-4" aria-hidden="true"></i></div>
+          <div>
+            <div class="stat-clay-num">1 Platform</div>
+            <div class="stat-clay-lbl">From Registration to Application</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-clay-tile">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-3 p-2 bg-ice text-navy"><i class="bi bi-person-check fs-4" aria-hidden="true"></i></div>
+          <div>
+            <div class="stat-clay-num">1 OTR ID</div>
+            <div class="stat-clay-lbl">Reusable Candidate Profile</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-clay-tile">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-3 p-2 bg-ice text-navy"><i class="bi bi-laptop fs-4" aria-hidden="true"></i></div>
+          <div>
+            <div class="stat-clay-num">100% Online</div>
+            <div class="stat-clay-lbl">Paperless Application &amp; Fee</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-clay-tile">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-3 p-2 bg-ice text-navy"><i class="bi bi-patch-check fs-4" aria-hidden="true"></i></div>
+          <div>
+            <div class="stat-clay-num">7-Stage</div>
+            <div class="stat-clay-lbl">Live Application Tracking</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purpose of the Portal Section -->
+    <section class="section-block tn-purpose-band" aria-labelledby="purpose-heading">
+      <div class="section-top">
+        <div>
+          <span class="eyebrow-pill">About &amp; Purpose</span>
+          <h2 id="purpose-heading" class="section-h2 mb-1">Purpose of the TNGSRP Recruitment Portal</h2>
+          <p class="section-sub mb-0" lang="ta">தமிழ்நாடு அரசு பணியாளர்  இணையதளத்தின் நோக்கம்</p>
+        </div>
+        <a href="jobs.html" class="btn btn-gold">
+          Go to Job Notifications <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+        </a>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="card sec-card h-100 border-0 shadow-sm">
+            <div class="sec-h">
+              <span class="ic"><i class="bi bi-megaphone" aria-hidden="true"></i></span>
+              <h2>Centralized Notifications</h2>
+            </div>
+            <div class="sec-b">
+              <p class="small text-secondary mb-0">
+                Provides a single official source for all active and upcoming recruitment notifications issued by TNGSRP—including
+                Sub-Inspectors, Grade II Police Constables, Firemen, and Jail Warders—complete with downloadable notification PDFs,
+                schedules, and fee details.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card sec-card h-100 border-0 shadow-sm">
+            <div class="sec-h">
+              <span class="ic"><i class="bi bi-person-vcard" aria-hidden="true"></i></span>
+              <h2>One-Time Registration (OTR)</h2>
+            </div>
+            <div class="sec-b">
+              <p class="small text-secondary mb-0">
+                Eliminates repetitive data entry by storing verified personal, community, educational (SSLC/HSC/Degree), and special
+                category credentials once, allowing candidates to apply quickly across multiple recruitments.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card sec-card h-100 border-0 shadow-sm">
+            <div class="sec-h">
+              <span class="ic"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></span>
+              <h2>End-to-End Application Tracking</h2>
+            </div>
+            <div class="sec-b">
+              <p class="small text-secondary mb-0">
+                Supports draft saving, online fee payment, instant SHA-256 &amp; QR-verified acknowledgement slips, hall ticket
+                downloads, and transparent stage-by-stage tracking from submission through final selection.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Apply Steps -->
+    <section class="section-block" aria-labelledby="steps-heading">
+      <div class="card sec-card border-0 shadow-sm overflow-hidden">
+        <div class="sec-h">
+          <span class="ic"><i class="bi bi-signpost-split" aria-hidden="true"></i></span>
+          <div>
+            <h2 id="steps-heading">How to Apply for a Recruitment</h2>
+            <span class="sub">Follow these four simple steps to complete your online application</span>
+          </div>
+        </div>
+
+        <div class="sec-b p-4">
+          <div class="row g-4 position-relative tn-steps-flow">
+            <!-- Step 1 -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="tn-step-card h-100 p-4 rounded-4 bg-white position-relative">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="tn-step-icon">
+                    <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+                  </span>
+                  <span class="tn-step-num">01</span>
+                </div>
+                <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold mb-2">Step 1</span>
+                <h3 class="h6 fw-bold text-navy mb-2">Browse Notifications</h3>
+                <p class="small text-secondary mb-0 lh-base">
+                  Open the <a href="jobs.html" class="fw-semibold text-decoration-none">Job Notifications</a> page to check closing dates, posts available, fees, and official PDFs.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="tn-step-card h-100 p-4 rounded-4 bg-white position-relative">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="tn-step-icon">
+                    <i class="bi bi-person-vcard-fill" aria-hidden="true"></i>
+                  </span>
+                  <span class="tn-step-num">02</span>
+                </div>
+                <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold mb-2">Step 2</span>
+                <h3 class="h6 fw-bold text-navy mb-2">Complete OTR Profile</h3>
+                <p class="small text-secondary mb-0 lh-base">
+                  Register or sign in with your One-Time Registration (OTR) ID to pre-fill your verified personal and academic records.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="tn-step-card h-100 p-4 rounded-4 bg-white position-relative">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="tn-step-icon">
+                    <i class="bi bi-file-earmark-check-fill" aria-hidden="true"></i>
+                  </span>
+                  <span class="tn-step-num">03</span>
+                </div>
+                <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold mb-2">Step 3</span>
+                <h3 class="h6 fw-bold text-navy mb-2">Fill Preferences &amp; Docs</h3>
+                <p class="small text-secondary mb-0 lh-base">
+                  Select your post preferences, preferred exam centre, PSTM/quota claims, and upload required certificates.
+                </p>
+              </div>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="col-sm-6 col-lg-3">
+              <div class="tn-step-card tn-step-card--final h-100 p-4 rounded-4 bg-white position-relative">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <span class="tn-step-icon tn-step-icon--gold">
+                    <i class="bi bi-qr-code-scan" aria-hidden="true"></i>
+                  </span>
+                  <span class="tn-step-num">04</span>
+                </div>
+                <span class="badge rounded-pill bg-warning-subtle text-dark fw-semibold mb-2">Step 4</span>
+                <h3 class="h6 fw-bold text-navy mb-2">Submit &amp; Print Slip</h3>
+                <p class="small text-secondary mb-0 lh-base">
+                  Confirm your declaration, complete fee payment (if applicable), and download your QR-coded acknowledgement slip.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Call-to-Action Banner -->
+    <section class="bottom-cta-box" aria-label="Ready to Apply">
+      <div>
+        <span class="badge text-bg-warning text-dark fw-bold mb-2">APPLICATIONS OPEN</span>
+        <h2 class="h4 fw-bold text-white mb-1">Ready to View Current Job Notifications?</h2>
+        <p class="small text-white-50 mb-0">
+          Check all active recruitment drives, read official notification documents, and start your online application now.
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="jobs.html" class="btn btn-gold btn-lg px-4">
+          <i class="bi bi-briefcase-fill me-2" aria-hidden="true"></i>See Job Notifications
+        </a>
+        <a href="otr_updated/index.html" class="btn btn-outline-light btn-lg px-4">
+          OTR Login / Register
+        </a>
+      </div>
+    </section>
+
+
+  </main>
+      <!-- Footer -->
+    <footer class="gov-footer">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
+        <div>
+          <strong class="text-white">Tamil Nadu Government Services Recruitment Portal</strong><br />
+          <span>TNeGA,</span><br />
+          <span class="small opacity-75">Prototype: data is stored only in this browser.</span>
+        </div>
+        <div class="text-md-end">
+          <a href="jobs.html" class="helpline-pill d-inline-block">
+            <i class="bi bi-arrow-right-circle me-1" aria-hidden="true"></i>Go to Job Notifications
+          </a>
+        </div>
+      </div>
+    </footer>
+
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/portal/home.js"></script>
+  <!-- Demo mode: remove this line to switch off every demo / simulation -->
+  <script src="assets/js/demo/demo.js"></script>
+  <script>
+  (() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const orbs = [...document.querySelectorAll('.tn-orb[data-depth]')];
+    if (!orbs.length) return;
+    let targetX = 0, targetY = 0, curX = 0, curY = 0, rafId = 0;
+
+    window.addEventListener('pointermove', (e) => {
+      targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }, { passive: true });
+
+    function tick() {
+      curX += (targetX - curX) * 0.08;
+      curY += (targetY - curY) * 0.08;
+      for (const orb of orbs) {
+        const d = Number(orb.dataset.depth) || 16;
+        orb.style.setProperty('--tx', `${(curX * d).toFixed(1)}px`);
+        orb.style.setProperty('--ty', `${(curY * d).toFixed(1)}px`);
+      }
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+  })();
+  </script>
+</body>
+</html>

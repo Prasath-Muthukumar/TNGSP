@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TNGSRP Recruitments and online applications">
+<title>TNGSRP — Recruitments &amp; Online Applications</title>
+<link href="assets/vendor/fonts/fonts.css" rel="stylesheet">
+<link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="assets/css/portal.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/demo/demo.css" rel="stylesheet"></head>
+<body>
+<a href="#main" class="skip-link" id="skipLink"><span data-ta="முதன்மை உள்ளடக்கத்திற்குச் செல்">Skip to main content</span></a>
+
+<img src="/assets/img/msg-bg.png" alt="" class="img-bottom-cover" srcset="">
+<!-- ================= Utility bar (accessibility + language) ================= -->
+<div class="utility-bar">
+  <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2 py-1">
+    <div class="d-flex align-items-center gap-2">
+      <span class="fw-semibold" lang="ta">தமிழ்நாடு அரசு</span><span class="opacity-50 d-none d-sm-inline">|</span><span class="fw-semibold d-none d-sm-inline">Government of Tamil Nadu</span>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2" id="utilityTools">
+      <div class="btn-group" role="group" aria-label="Text size" data-ta-aria="எழுத்து அளவு">
+        <button type="button" class="btn btn-outline-light" data-font="-1" aria-label="Decrease text size">A-</button>
+        <button type="button" class="btn btn-outline-light active" data-font="0" aria-label="Default text size">A</button>
+        <button type="button" class="btn btn-outline-light" data-font="1" aria-label="Increase text size">A+</button>
+      </div>
+      <button type="button" class="btn btn-outline-light" id="btnContrast" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i> <span data-ta="உயர் மாறுபாடு">High Contrast</span></button>
+      <div class="btn-group" role="group" aria-label="Language">
+        <button type="button" class="btn btn-light" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="btn btn-outline-light" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Official Government Header -->
+<header class="gov-header py-3 px-3">
+  <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <a href="index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+      <img src="assets/img/tn_logo.png" class="logo" alt="Government of Tamil Nadu Emblem" width="54" height="54" />
+      <div class="lh-sm">
+        <div class="gov-title-ta" lang="ta">தமிழ்நாடு அரசுப் பணியாளர் சேர்ப்பு இணையதளம்</div>
+        <div class="gov-title-en">Tamil Nadu Government Services Recruitment Portal</div>
+        <div class="text-secondary">Unified Online Recruitment &amp; One-Time Registration (OTR) Portal</div>
+      </div>
+    </a>
+
+    <div class="header-tools d-flex align-items-center gap-2" id="headerUser"></div>
+  </div>
+</header>
+
+<nav class="main-nav sticky-top" aria-label="Main navigation">
+  <div class="container-xl">
+    <ul class="nav flex-nowrap overflow-auto" id="mainNav">
+      <li class="nav-item">
+        <a class="nav-link" href="index.html">
+          <i class="bi bi-house-door me-1" aria-hidden="true"></i><span data-ta="முகப்பு">Home</span>
+        </a>
+      </li>
+      <li class="nav-item"><a class="nav-link active" href="#list" data-nav="list"><i class="bi bi-briefcase me-1" aria-hidden="true"></i><span data-ta="ஆட்சேர்ப்புகள்">Recruitments</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#apps" data-nav="apps"><i class="bi bi-folder-check me-1" aria-hidden="true"></i><span data-ta="எனது விண்ணப்பங்கள்">My Applications</span></a></li>
+      <li class="nav-item">
+        <a class="nav-link" href="otr_updated/index.html">
+          <i class="bi bi-person-vcard me-1" aria-hidden="true"></i><span data-ta="ஒருமுறைப் பதிவு (OTR)">One-Time Registration (OTR)</span>
+        </a>
+      </li>
+      <li class="nav-item ms-auto"><a class="nav-link" href="admin/admin.html" id="navAdmin"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i><span data-ta="அலுவலர் பணியிடம்">Officials (Admin)</span> <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1" class="container-xl py-3">
+  <div class="row g-3">
+    <div class="col-lg-9 min-w-0">
+      <!-- VIEW: LIST -->
+      <section class="view" id="view-list" aria-labelledby="h-list">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-2">
+          <div><h1 id="h-list" class="h5 fw-bold text-navy mb-0" data-ta="ஆட்சேர்ப்புகள்">Recruitments</h1>
+            <div class="small text-secondary" data-ta="விரைவில் முடிவது முதலில் · விண்ணப்பிக்க OTR உள்நுழைவு தேவை">Closing soonest first · Apply requires OTR login</div></div>
+        </div>
+        <div class="news-strip mb-2 d-none" id="newsStrip" role="status" aria-live="polite"></div>
+        <div class="card mb-2 jobs-toolbar elev-3">
+          <div class="card-body py-2">
+            <div class="row g-2 align-items-center">
+              <div class="col-12">
+                <div class="input-group">
+                  <span class="input-group-text"><i class="bi bi-search" aria-hidden="true"></i></span>
+                  <input id="q" type="search" class="form-control" placeholder="Search post, notification no., department…" data-ta-ph="பதவி, அறிவிப்பு எண், துறை தேடு…" aria-label="Search recruitments" autocomplete="off">
+                </div>
+              </div>
+              <div class="col-12 d-flex flex-wrap gap-2 align-items-center">
+                <div class="btn-group btn-group-sm chip-filter" role="group" aria-label="Status" id="fStatus">
+                  <button type="button" class="btn btn-outline-secondary active" data-status="ALL"><span data-ta="அனைத்தும்">All</span> <span class="cnt badge text-bg-light">0</span></button>
+                  <button type="button" class="btn btn-outline-secondary" data-status="OPEN"><span data-ta="செயலில்">Active</span> <span class="cnt badge text-bg-light">0</span></button>
+                  <button type="button" class="btn btn-outline-secondary" data-status="UPCOMING"><span data-ta="வரவிருப்பவை">Upcoming</span> <span class="cnt badge text-bg-light">0</span></button>
+                  <button type="button" class="btn btn-outline-secondary" data-status="CLOSED"><span data-ta="முடிந்தவை">Closed</span> <span class="cnt badge text-bg-light">0</span></button>
+                </div>
+
+                <select id="fDept" class="form-select form-select-sm w-auto" aria-label="Department">
+                  <option value="" data-ta="அனைத்துத் துறைகள்">All departments</option>
+                  <option value="POLICE" data-ta="காவல்">Police</option>
+                  <option value="PRISONS" data-ta="சிறைத்துறை">Prisons</option>
+                  <option value="FIRE" data-ta="தீயணைப்பு">Fire &amp; Rescue</option>
+                </select>
+
+                <select id="fSubDept" class="form-select form-select-sm w-auto" aria-label="Sub-Department" disabled>
+                  <option value="" data-ta="துணைத் துறை">Sub-department</option>
+                </select>
+
+                <select id="fSort" class="form-select form-select-sm w-auto" aria-label="Sort">
+                  <option value="closing" data-ta="வரிசை: விரைவில் முடிவது">Sort: closing soonest</option>
+                  <option value="opening" data-ta="வரிசை: புதியவை">Sort: newest</option>
+                  <option value="no" data-ta="வரிசை: அறிவிப்பு எண்">Sort: notification no.</option>
+                </select>
+
+                <button type="button" class="btn btn-link btn-sm p-0" id="btnClear" data-ta="அழி">Clear</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header d-flex align-items-center gap-2"><strong class="small" data-ta="அறிவிப்புகள்">Notifications</strong><span class="badge text-bg-secondary" id="resultCount"></span></div>
+          <div class="table-responsive">
+            <table class="table jobs-table" aria-describedby="h-list">
+              <thead>
+                <tr>
+                  <th scope="col">Closing Date</th>
+                  <th scope="col">Notification</th>
+                  <th scope="col" class="c-hide-sm text-center">Document</th>
+                  <th scope="col" class="c-hide-sm text-end">Fee</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="text-end">Action</th>
+                </tr>
+              </thead>
+              <tbody id="jobsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- VIEW: MY APPLICATIONS (status tracker) -->
+      <section class="view d-none" id="view-apps" aria-labelledby="h-apps"><div id="appsBody"></div></section>
+      <!-- VIEW: APPLICATION PREVIEW / PAYMENT RECEIPT -->
+      <section class="view d-none" id="view-doc" aria-label="Application preview"><div id="docBody2"></div></section>
+      <!-- VIEW: ACKNOWLEDGEMENT -->
+      <section class="view d-none" id="view-ack" aria-label="Application acknowledgement"><div id="ackBody"></div></section>
+    </div>
+    <aside class="col-lg-3" aria-label="Candidate profile and applications">
+      <div class="sticky-side d-grid gap-2">
+        <div id="profilePanel"></div>
+        <div id="myApps"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer mt-4 py-3">
+  <div class="container-xl d-flex flex-wrap justify-content-between gap-3">
+    <div>
+      <div class="fw-semibold text-white" lang="ta">தமிழ்நாடு அரசு பணியாளர் இணையத்தளம்</div>
+      <div class="fw-semibold text-white">Tamil Nadu Government Services Recruitment Portal</div>
+      <div data-ta="பாந்தியன் சாலை, எழும்பூர், சென்னை – 600 008 · உதவி எண் 1800-599-1500">Pantheon Road, Egmore, Chennai – 600 008 · Helpline 1800-599-1500</div>
+    </div>
+    <div class="text-md-end">
+      <div data-ta="முன்மாதிரி: தரவு இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.">Prototype: data is stored only in this browser.</div>
+      <div>Bootstrap 5.3.9 · GIGW 3.0 / WCAG 2.1 AA</div>
+    </div>
+  </div>
+</footer>
+
+<!-- OTR login (asked when the candidate clicks Apply) -->
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-navy-grad"><h2 class="modal-title h6 text-white mb-0" id="loginTitle"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> <span data-ta="OTR மூலம் உள்நுழைக">Login with OTR</span></h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body">
+        <div class="alert alert-info small d-none" id="jlReason" role="status"></div>
+        <div id="loginError" class="alert alert-danger small d-none" role="alert"></div>
+        <form id="loginForm" novalidate class="d-grid gap-2">
+          <div class="fld" data-field="loginId"><label class="form-label" for="loginId"><span data-ta="OTR எண் (அல்லது OTR பயனர் பெயர் / கைபேசி எண்)">OTR Number / OTR username / Mobile no / eMail</span> <span class="req">*</span></label><input id="loginId" class="form-control" autocomplete="username"></div>
+          <div class="fld" data-field="loginPassword"><label class="form-label" for="loginPassword"><span data-ta="OTR கடவுச்சொல்">Password</span> <span class="req">*</span></label><div class="input-group"><input id="loginPassword" type="password" class="form-control" autocomplete="current-password"><button type="button" class="btn btn-outline-secondary" data-pwtoggle="loginPassword" aria-label="Show password"><i class="bi bi-eye" aria-hidden="true"></i></button></div></div>
+          <div class="fld" data-field="loginCaptcha"><label class="form-label" for="loginCaptcha"><span data-ta="CAPTCHA">CAPTCHA</span> <span class="req">*</span></label><div class="d-flex flex-wrap align-items-center gap-2" data-captcha="loginCaptcha"></div></div>
+          <button type="submit" class="btn btn-primary"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> <span data-ta="உள்நுழை">Login</span></button>
+          <div class="d-flex justify-content-between small"><a href="otr_updated/forgot-password.html" data-ta="கடவுச்சொல் மறந்ததா?">Forgot password?</a><a href="otr_updated/register.html" data-ta="OTR எண் இல்லையா? பதிவு செய்">No OTR number? Register</a></div>
+        </form>
+        <p class="small text-secondary mt-2 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> <span data-ta="OTR எண் பதிவு செய்யும்போதே வழங்கப்படும். OTR சுயவிவரத்தை நிறைவு செய்து கட்டணம் செலுத்திச் செயல்படுத்திய பின் அதன் மூலம் விண்ணப்பிக்கலாம்.">Your OTR number is issued when you register. You can apply with it once you complete your OTR profile and pay the OTR fee to activate it.</span></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Generic confirm -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="confirmTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="confirmBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="confirmCancel"><span data-ta="ரத்து செய்">Cancel</span></button>
+        <button type="button" class="btn btn-primary" id="confirmOk"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Document viewer -->
+<div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="docTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="docBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<!-- QR code for the acknowledgement slip (qrcode-generator, MIT, Kazuhiko Arase) — falls back to the barcode only if unavailable -->
+<script src="assets/vendor/qrcode-generator/qrcode.js"></script>
+<script src="assets/js/shared/services.js"></script>
+<script src="assets/js/shared/otr-directory.js"></script>
+<script src="assets/js/portal/core.js"></script>
+<script src="assets/js/portal/application-view.js"></script>
+<script src="assets/js/portal/jobs.js"></script>
+<!-- Demo mode: remove this line to switch off every demo / simulation -->
+<script src="assets/js/demo/demo.js"></script>
+</body>
+</html>

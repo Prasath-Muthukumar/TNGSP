@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="TNGSRP Officials Workspace — Recruitment Notification Configurator and Applications received">
+<title>TNGSRP — Officials Workspace · Notification Configurator</title>
+<link href="../assets/vendor/fonts/fonts.css" rel="stylesheet">
+<link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="../assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet">
+<link href="../assets/css/portal.css" rel="stylesheet">
+<link href="../assets/css/dashboard.css" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/demo/demo.css"></head>
+<body>
+<a href="#main" class="skip-link" id="skipLink"><span data-ta="முதன்மை உள்ளடக்கத்திற்குச் செல்">Skip to main content</span></a>
+
+<!-- ================= Utility bar (accessibility + language) ================= -->
+<div class="utility-bar">
+  <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-2 py-1">
+    <div class="d-flex align-items-center gap-2">
+      <span class="fw-semibold" lang="ta">தமிழ்நாடு அரசு</span><span class="opacity-50 d-none d-sm-inline">|</span><span class="fw-semibold d-none d-sm-inline">Government of Tamil Nadu</span>
+    </div>
+    <div class="d-flex flex-wrap align-items-center gap-2" id="utilityTools">
+      <div class="btn-group" role="group" aria-label="Text size">
+        <button type="button" class="btn btn-outline-light" data-font="-1" aria-label="Decrease text size">A-</button>
+        <button type="button" class="btn btn-outline-light active" data-font="0" aria-label="Default text size">A</button>
+        <button type="button" class="btn btn-outline-light" data-font="1" aria-label="Increase text size">A+</button>
+      </div>
+      <button type="button" class="btn btn-outline-light" id="btnContrast" aria-pressed="false"><i class="bi bi-circle-half" aria-hidden="true"></i> <span data-ta="உயர் மாறுபாடு">High Contrast</span></button>
+      <div class="btn-group" role="group" aria-label="Language">
+        <button type="button" class="btn btn-light" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" class="btn btn-outline-light" data-lang="ta" aria-pressed="false" lang="ta">தமிழ்</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= Government header ================= -->
+<header class="gov-header">
+  <div class="container-xl d-flex flex-wrap align-items-center justify-content-between gap-3 py-2">
+    <a href="#dash" class="d-flex align-items-center gap-3 text-decoration-none">
+      <svg class="emblem" width="48" height="48" viewBox="0 0 64 64" role="img" aria-label="Government of Tamil Nadu emblem (placeholder)"><circle cx="32" cy="32" r="31" fill="#fff"/><circle cx="32" cy="32" r="29" fill="none" stroke="#c99a2e" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#0f2c59" stroke-dasharray="2 2"/><path d="M19 47h26l-1.6-4H20.6zM21.4 42.4h21.2l-1.8-5H23.2zM24 36.8h16l-1.6-5.6h-12.8zM26.2 30.6h11.6l-1.2-5h-9.2zM28 25h8l-.9-4.6h-6.2zM29.6 19.8h4.8l-.8-4h-3.2z" fill="#0f2c59"/><path d="M17 49h30" stroke="#c99a2e" stroke-width="1.5"/></svg>
+      <div class="lh-sm">
+        <div class="gov-title-ta" lang="ta">தமிழ்நாடு அரசு பணியாளர் இணையத்தளம்</div>
+        <div class="gov-title-en fs-6">Tamil Nadu Government Services Recruitment Portal</div>
+        <div class="small text-secondary"><span data-ta="அலுவலர் பணியிடம் — அறிவிப்பு உள்ளமைவு">Officials Workspace — Notification Configurator</span> <span class="badge text-bg-warning ms-1">PROTOTYPE</span></div>
+      </div>
+    </a>
+    <div class="header-tools d-flex align-items-center gap-2" id="headerUser"></div>
+  </div>
+</header>
+
+<nav class="main-nav sticky-top" aria-label="Main navigation">
+  <div class="container-xl">
+    <ul class="nav flex-nowrap overflow-auto" id="mainNav">
+      <li class="nav-item"><a class="nav-link" href="../index.html"><i class="bi bi-house-door me-1" aria-hidden="true"></i><span data-ta="முகப்பு">Home</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#dash" data-nav="dash"><i class="bi bi-speedometer2 me-1" aria-hidden="true"></i><span data-ta="தகவல் பலகை">Dashboard</span></a></li>
+      <li class="nav-item"><a class="nav-link" href="#list" data-nav="list"><i class="bi bi-megaphone me-1" aria-hidden="true"></i><span data-ta="அறிவிப்பு உள்ளமைவு">Notification Configurator</span></a></li>
+      <li class="nav-item ms-auto"><a class="nav-link" href="../jobs.html"><i class="bi bi-briefcase me-1" aria-hidden="true"></i><span data-ta="ஆட்சேர்ப்புகள் (பொது)">Recruitments (public)</span> <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>
+      <li class="nav-item"><a class="nav-link" href="../otr_updated/index.html"><i class="bi bi-person-vcard me-1" aria-hidden="true"></i><span data-ta="ஒருமுறைப் பதிவு (OTR)">One-Time Registration (OTR)</span> <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>
+    </ul>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1" class="container-xl py-3">
+  <!-- VIEW: OFFICER LOGIN (separate from the candidate OTR session) -->
+  <section class="view d-none" id="view-login" aria-labelledby="h-login"><div id="loginBody"></div></section>
+  <!-- VIEW: DASHBOARD (department user — own department) -->
+  <section class="view d-none" id="view-dash" aria-labelledby="h-dash"><div id="dashBody"></div></section>
+  <!-- VIEW: NOTIFICATION LIST -->
+  <section class="view d-none" id="view-list" aria-labelledby="h-list"><div id="listBody"></div></section>
+  <!-- VIEW: APPLICATIONS RECEIVED FOR A NOTIFICATION -->
+  <section class="view d-none" id="view-apps" aria-labelledby="h-apps"><div id="appsBody"></div></section>
+  <!-- VIEW: CREATE / MODIFY / VIEW NOTIFICATION -->
+  <section class="view d-none" id="view-form" aria-labelledby="h-form"><div id="formBody"></div></section>
+</main>
+
+<footer class="site-footer mt-4 py-3">
+  <div class="container-xl d-flex flex-wrap justify-content-between gap-3">
+    <div>
+      <div class="fw-semibold text-white" lang="ta">தமிழ்நாடு அரசு பணியாளர் இணையத்தளம்</div>
+      <div class="fw-semibold text-white">Tamil Nadu Government Services Recruitment Portal</div>
+      <div data-ta="பாந்தியன் சாலை, எழும்பூர், சென்னை – 600 008 · உதவி எண் 1800-599-1500">Pantheon Road, Egmore, Chennai – 600 008 · Helpline 1800-599-1500</div>
+    </div>
+    <div class="text-md-end">
+      <div data-ta="முன்மாதிரி: தரவு இந்த உலாவியில் மட்டுமே சேமிக்கப்படும்.">Prototype: data is stored only in this browser.</div>
+      <div>Bootstrap 5.3.9 · GIGW 3.0 / WCAG 2.1 AA</div>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= Modals ================= -->
+<!-- Rule Engine Modal (Add / Edit Eligibility & Fee Rule) -->
+<div class="modal fade" id="ruleModal" tabindex="-1" aria-labelledby="ruleModalTitle" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header bg-navy-grad">
+        <h2 class="modal-title h6 text-white mb-0" id="ruleModalTitle">
+          <i class="bi bi-sliders2 me-1" aria-hidden="true"></i>
+          <span data-ta="தகுதி மற்றும் கட்டண விதியைச் சேர் / திருத்து">Add / Edit Eligibility &amp; Fee Rule</span>
+        </h2>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body" id="ruleModalBody"></div>
+      <div class="modal-footer flex-column align-items-stretch gap-2">
+        <div class="border rounded-3 px-3 py-2 bg-white small text-dark shadow-sm" id="ruleLivePreview" aria-live="polite"></div>
+        <div class="d-flex justify-content-between align-items-center w-100">
+          <button type="button" class="btn btn-sm btn-outline-dark" id="btnRuleDemo">
+            <i class="bi bi-magic" aria-hidden="true"></i> <span data-ta="மாதிரி விதியை நிரப்பு">Fill demo rule</span>
+          </button>
+          <div class="d-flex gap-2">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"><span data-ta="ரத்து செய்">Cancel</span></button>
+            <button type="button" class="btn btn-primary" id="btnSaveRule"><i class="bi bi-check2-circle" aria-hidden="true"></i> <span data-ta="விதியைச் சேமி">Save Rule</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Generic confirm (publish / withdraw with reason / archive / delete) -->
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="confirmTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="confirmBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" id="confirmCancel"><span data-ta="ரத்து செய்">Cancel</span></button>
+        <button type="button" class="btn btn-primary" id="confirmOk"></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Document viewer -->
+<div class="modal fade" id="docModal" tabindex="-1" aria-labelledby="docTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header"><h2 class="modal-title h5" id="docTitle"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+      <div class="modal-body" id="docBody"></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/shared/services.js"></script>
+<script src="../assets/js/shared/otr-directory.js"></script>
+<script src="../assets/js/portal/core.js"></script>
+<script src="../assets/js/portal/application-view.js"></script>
+<script src="../assets/js/portal/dashboard.js"></script>
+<script src="../assets/js/portal/admin.js"></script>
+<!-- Demo mode: remove this line to switch off every demo / simulation -->
+<script src="../assets/js/demo/demo.js"></script>
+</body>
+</html>

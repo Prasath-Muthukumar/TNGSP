@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile history | OTR | Tamil Nadu Government Services Recruitment Portal</title>
+  <link rel="stylesheet" href="../assets/vendor/fonts/fonts.css" />
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="../assets/css/otr/theme.css" />
+  <link rel="stylesheet" href="../assets/css/otr/layout.css" />
+  <link rel="stylesheet" href="../assets/css/otr/components.css" />
+  <link rel="stylesheet" href="../assets/css/otr/app.css" />
+</head>
+<body class="app">
+  <main id="main" data-module="history">
+    <header class="page-head">
+      <div>
+        <p class="page-head__crumb">History</p>
+        <h1 class="page-head__title">Profile history</h1>
+        <p class="page-head__text">Every change to your profile is recorded with the date, time and section. Open an entry to see the old and new values.</p>
+      </div>
+      <div class="page-head__side"><button type="button" class="btn btn--outline btn--sm" id="btnCsv"><i class="bi bi-download" aria-hidden="true"></i>Download (CSV)</button></div>
+    </header>
+    <section class="card" aria-labelledby="histTitle">
+      <div class="card__head"><h2 class="card__title" id="histTitle"><i class="bi bi-clock-history" aria-hidden="true"></i>Activity</h2><span class="tag tag--muted" id="histCount"></span></div>
+      <div class="hist-tools">
+        <label class="visually-hidden" for="histSearch">Search the history</label>
+        <input class="input" type="search" id="histSearch" placeholder="Search an activity, field or value" />
+        <label class="visually-hidden" for="histSection">Section</label>
+        <select class="input select" id="histSection"></select>
+        <label class="visually-hidden" for="histStatus">Status</label>
+        <select class="input select" id="histStatus"></select>
+      </div>
+      <div id="histTable"></div>
+    </section>
+  </main>
+
+  <script src="../assets/js/otr/core/ui.js"></script>
+  <script src="../assets/js/shared/services.js"></script>
+  <script src="../assets/js/shared/otr-directory.js"></script>
+  <script src="../assets/js/otr/core/ekyc.js"></script>
+  <script src="../assets/js/otr/core/store.js"></script>
+  <script src="../assets/js/otr/core/schema.js"></script>
+  <script src="../assets/js/otr/core/shell.js"></script>
+  <script src="../assets/js/otr/core/form.js"></script>
+  <script src="../assets/js/otr/pages/history.js"></script>
+  <!-- Demo mode: remove this line to switch off every demo / simulation -->
+  <script src="../assets/js/demo/demo.js"></script>
+</body>
+</html>

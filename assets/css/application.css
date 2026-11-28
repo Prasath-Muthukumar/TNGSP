@@ -1,0 +1,328 @@
+/* =====================================================================
+   TNGSRP — Online application form (application.html)
+   Step-by-step layout: hero, step tabs, cards, field blocks, footer bar.
+   The read-only application preview (.preview-*) is in portal.css because
+   My Applications and the Officials workspace show it too.
+   ===================================================================== */
+:root {
+  --step-bg: #f4f7fb;
+  --step-card: #ffffff;
+  --step-border: rgba(23, 63, 112, 0.12);
+  --step-accent: #1d4e89;
+  --step-navy: #152c4a;
+  --step-gold: #d8ac42;
+  --step-success: #16a34a;
+}
+
+body {
+  background: var(--step-bg);
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width container with minimal side margins */
+.app-shell {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem 1rem 2.5rem;
+}
+
+@media (min-width: 1200px) {
+  .app-shell {
+    padding: 0.9rem 1.5rem 3rem;
+  }
+}
+
+/* Compact Modern Header */
+.portal-hero {
+  background: linear-gradient(135deg, #102a4c 0%, #1d4e89 65%, #2465a5 100%);
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 0.95rem 1.25rem;
+  border-bottom: 3px solid var(--step-gold);
+  box-shadow: 0 10px 25px -8px rgba(16, 42, 76, 0.28);
+}
+
+/* Sticky Horizontal Stepper Bar */
+.stepper-wrapper {
+  position: sticky;
+  top: 52px;
+  z-index: 1015;
+  background: rgba(244, 247, 251, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--step-border);
+  margin-bottom: 1rem;
+}
+
+.step-nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  gap: 0.5rem;
+  padding-bottom: 0.25rem;
+  scrollbar-width: thin;
+}
+
+.step-nav::-webkit-scrollbar {
+  height: 5px;
+}
+
+.step-nav::-webkit-scrollbar-thumb {
+  background: rgba(29, 78, 137, 0.25);
+  border-radius: 999px;
+}
+
+.step-tab {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #ffffff;
+  border: 1.5px solid var(--step-border);
+  border-radius: 12px;
+  padding: 0.55rem 0.9rem;
+  color: #475569;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.step-tab:hover {
+  border-color: var(--step-accent);
+  color: var(--step-navy);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 42, 76, 0.08);
+}
+
+.step-tab.active {
+  background: linear-gradient(135deg, #152c4a 0%, #1d4e89 100%);
+  border-color: #152c4a;
+  color: #ffffff;
+  box-shadow: 0 6px 16px -4px rgba(21, 44, 74, 0.35);
+}
+
+.step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: #e2e8f0;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+
+.step-tab.active .step-num {
+  background: var(--step-gold);
+  color: #102a4c;
+}
+
+.step-tab.saved .step-num {
+  background: var(--step-success);
+  color: #ffffff;
+}
+
+.step-tab.saved:not(.active) {
+  border-color: rgba(22, 163, 74, 0.4);
+  background: #f0fdf4;
+  color: #166534;
+}
+
+/* Section Card & Form Styling */
+.step-pane {
+  display: none;
+  animation: fadeSlideIn 0.22s ease;
+}
+
+.step-pane.active {
+  display: block;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.modern-card {
+  background: #4763851f;
+  border: 1px solid var(--step-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 6px 24px -8px rgba(15, 23, 42, 0.07);
+  margin-bottom: 1rem;
+}
+
+.section-title-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid #eef2f7;
+}
+
+.section-title-bar h2 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--step-navy);
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+
+.sub-group-title {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--step-accent);
+  background: #eff6fd;
+  border-left: 3.5px solid var(--step-accent);
+  padding: 0.45rem 0.75rem;
+  border-radius: 5px;
+  margin: 1.1rem 0 0.75rem;
+}
+
+.field-block {
+  background: #f4f4f4;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  height: 100%;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.field-block:focus-within {
+  background: #f4f4f4e3;
+  box-shadow: 0 0 0 3px rgba(29, 78, 137, 0.1);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #063f83;
+  margin-bottom: 0.35rem;
+  line-height: 1.35;
+}
+
+.field-label-ta {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: #063f83;
+  margin-top: 1px;
+}
+
+.media-box {
+  border: 1.5px dashed #2465a5;
+  background: linear-gradient(145deg, #ffffff 0%, #eff6fd 100%);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.media-box:hover {
+  transform: translateY(-2px);
+  border-color: var(--step-navy);
+  background: #e0f2fe;
+}
+
+.note-box {
+  background: #eff6fd;
+  border: 1px solid #bfdbfe;
+  border-radius: 14px;
+}
+
+.declaration-box {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 14px;
+}
+
+/* Step Footer Action Bar */
+.step-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: #ffffff;
+  border: 1px solid var(--step-border);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  box-shadow: 0 4px 16px -6px rgba(15, 23, 42, 0.08);
+}
+
+/* Print Mode: Show all sections cleanly on A4 */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+  body {
+    background: #ffffff !important;
+  }
+  .no-print,
+  .stepper-wrapper,
+  .step-footer {
+    display: none !important;
+  }
+  .app-shell {
+    padding: 0 !important;
+  }
+  .step-pane {
+    display: block !important;
+    page-break-inside: avoid;
+  }
+  .modern-card {
+    box-shadow: none !important;
+    border: 1px solid #6b7280 !important;
+    border-radius: 0 !important;
+    padding: 8px !important;
+    margin-bottom: 10px !important;
+  }
+  .portal-hero {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #374151 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  .portal-hero * {
+    color: #5a6172 !important;
+  }
+}
+
+/* ------------------------------ OTR-locked fields -------------------- */
+.field-block.is-locked { background: #eef2f7; border-style: dashed; }
+.field-block.is-locked .form-control,
+.field-block.is-locked .form-select { background-color: #f8fafc; color: #0f172a; cursor: not-allowed; }
+.field-block .lock-ic { color: #64748b; font-size: 0.72rem; }
+.otr-missing { font-size: 0.7rem; color: #b45309; margin-top: 0.25rem; }
+.field-label .req { color: #dc2626; }
+.otr-note { background: #eff6fd; border: 1px solid #bfdbfe; border-left: 4px solid #1d4e89; border-radius: 10px; }
+.app-user { color: #fff; }
+.media-box.is-otr { cursor: default; }
+.media-box.is-otr:hover { transform: none; }
+.app-topbar { background: #194376; }

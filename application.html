@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Application | TNGSRP Recruitment Portal</title>
+  <link href="assets/vendor/fonts/fonts.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="assets/css/portal.css" rel="stylesheet" />
+  <link href="assets/css/application.css" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/demo/demo.css"></head>
+<body>
+
+
+  <!-- Top Bar -->
+  <nav class="navbar navbar-dark sticky-top no-print py-2 px-3 shadow-sm app-topbar" aria-label="Application">
+    <div class="container-fluid px-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+      <div class="d-flex align-items-center gap-2 text-white">
+        <a href="index.html" class="badge text-bg-warning text-dark fw-bold px-2 py-1 text-decoration-none">TNGSRP</a>
+        <div class="lh-sm">
+          <div class="fw-bold small">Recruitment Portal · Online Application</div>
+          <div class="text-white-50 u-fs-07">Step-by-step bilingual form</div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <span class="badge text-bg-secondary d-none d-md-inline-flex align-items-center gap-1 py-1 px-2" id="progress-badge">
+          <i class="bi bi-check2-circle"></i> <span id="saved-count-text">0 / 7 Sections Saved</span>
+        </span>
+        <a href="jobs.html#list" class="btn btn-sm btn-outline-light"><i class="bi bi-arrow-left me-1" aria-hidden="true"></i>Recruitments</a>
+        <a href="jobs.html#apps" class="btn btn-sm btn-outline-light"><i class="bi bi-folder-check me-1" aria-hidden="true"></i>My Applications</a>
+        <button type="button" onclick="window.print()" class="btn btn-sm btn-warning fw-semibold">
+          <i class="bi bi-printer me-1" aria-hidden="true"></i>Print / PDF
+        </button>
+        <span class="app-user d-flex align-items-center gap-2" id="app-user"></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed top-0 end-0 p-3 no-print" style="z-index: 1090;">
+    <div id="toast-msg" class="toast align-items-center text-bg-primary border-0" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold small" id="toast-text"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Width Application Container -->
+  <main class="app-shell" id="main">
+
+    <!-- Compact Hero Header -->
+    <header class="portal-hero mb-2">
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <div class="rounded-circle bg-white p-1 shadow-sm border border-2 border-warning d-flex align-items-center justify-content-center flex-shrink-0" style="width: 54px; height: 54px;">
+            <svg viewBox="0 0 120 120" width="46" height="46" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TNGSRP Emblem">
+              <circle cx="60" cy="60" r="56" fill="#eff6fd" stroke="#173f70" stroke-width="3"/>
+              <path d="M44 82 L47 46 L52 46 L54 34 L66 34 L68 46 L73 46 L76 82 Z" fill="#173f70"/>
+              <rect x="40" y="82" width="40" height="5" fill="#d8ac42"/>
+              <circle cx="60" cy="26" r="4" fill="#d8ac42"/>
+              <text x="60" y="99" text-anchor="middle" font-size="8.5" font-weight="800" fill="#173f70" font-family="sans-serif">TNGSRP</text>
+            </svg>
+          </div>
+          <div>
+            <div class="fw-bold small text-warning" lang="ta">தமிழ்நாடு சீருடைப் பணியாளர் தேர்வு வாரிய</div>
+            <h1 class="h5 fw-bold mb-0 text-white">Tamil Nadu Uniformed Services Recruitment Board</h1>
+            <div class="small text-white-50" id="hero-notif">Online Application • <span lang="ta">இணைய விண்ணப்பம்</span></div>
+          </div>
+        </div>
+        <div class="text-md-end small">
+          <span class="badge bg-white text-dark fw-bold px-2 py-1">OTR NO: <span id="hero-user-id" class="text-primary font-monospace">—</span></span>
+          <div class="text-white-50 mt-1" style="font-size: 0.74rem;">Jump freely across any tab • Click <strong>Save &amp; Continue</strong> to save a section</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Shown instead of the form when the application cannot be filled (closed, not found ...) -->
+    <div id="app-blocked" class="d-none"></div>
+
+    <!-- OTR notice + eligibility / missing OTR details -->
+    <div class="otr-note p-2 px-3 mb-2 small app-form-only no-print">
+      <i class="bi bi-lock-fill text-primary me-1" aria-hidden="true"></i>
+      Fields marked <i class="bi bi-lock-fill" aria-hidden="true"></i> are filled from your <strong>OTR profile</strong> and cannot be changed here.
+      To correct them, <a href="otr_updated/profile.html" target="_blank" rel="noopener">update your OTR profile</a> and open this application again.
+      Fields marked <span class="text-danger fw-bold">*</span> are mandatory.
+    </div>
+    <div id="app-issues" class="alert alert-danger small d-none app-form-only" role="alert"></div>
+
+    <!-- Horizontal Step Tabs (Free Navigation) -->
+    <div class="stepper-wrapper no-print app-form-only">
+      <div class="step-nav" role="tablist" aria-label="Application Form Sections">
+        <button type="button" class="step-tab active" data-step="0" role="tab" aria-selected="true">
+          <span class="step-num">1</span>
+          <div>
+            <div>Personal Details</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">தனிப்பட்ட விவரங்கள்</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="1" role="tab" aria-selected="false">
+          <span class="step-num">2</span>
+          <div>
+            <div>Community &amp; Post</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">வகுப்பு &amp; பதவி</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="2" role="tab" aria-selected="false">
+          <span class="step-num">3</span>
+          <div>
+            <div>Address &amp; Contact</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">முகவரி விவரங்கள்</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="3" role="tab" aria-selected="false">
+          <span class="step-num">4</span>
+          <div>
+            <div>Education (SSLC &amp; HSC)</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">கல்வித் தகுதி</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="4" role="tab" aria-selected="false">
+          <span class="step-num">5</span>
+          <div>
+            <div>Quota &amp; Special Marks</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">இடஒதுக்கீடு &amp; சிறப்பு மதிப்பெண்</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="5" role="tab" aria-selected="false">
+          <span class="step-num">6</span>
+          <div>
+            <div>PSTM &amp; Exam Centre</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">தமிழ்வழி &amp; தேர்வு மையம்</div>
+          </div>
+        </button>
+
+        <button type="button" class="step-tab" data-step="6" role="tab" aria-selected="false">
+          <span class="step-num">7</span>
+          <div>
+            <div>Preview &amp; Payment</div>
+            <div style="font-size: 0.68rem; opacity: 0.8;" lang="ta">முன்னோட்டம் &amp; கட்டணம்</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Form -->
+    <form id="TNGSRP-form" class="app-form-only" novalidate>
+
+      <!-- =========================================================
+           TAB 1: CANDIDATE PROFILE & PERSONAL DETAILS
+           ========================================================= -->
+      <section class="step-pane active" data-step="0">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-person-vcard text-primary me-2"></i>1. Candidate Profile &amp; Personal Details / தனிப்பட்ட விவரங்கள்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <!-- Top Candidate Photo, OTR ID & Exam Centre Row (6 + 3 + 3 = 12) -->
+          <div class="row g-3 mb-3 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <div class="field-block h-100 d-flex align-items-center gap-3">
+                <div class="media-box is-otr flex-shrink-0" style="width: 88px; height: 104px;" title="Photo from your OTR profile">
+                  <img id="preview-photo" alt="Candidate Photo" class="w-100 h-100 object-fit-cover d-none" />
+                  <div id="placeholder-photo" class="text-center p-1 text-secondary">
+                    <i class="bi bi-person-bounding-box fs-4 text-primary d-block" aria-hidden="true"></i>
+                    <span class="fw-semibold d-block" style="font-size: 0.66rem;">No photo on OTR</span>
+                  </div>
+                </div>
+                <div>
+                  <div class="field-label mb-1">Candidate's Photo <span class="field-label-ta">விண்ணப்பதாரரின் புகைப்படம்</span></div>
+                  <p class="small text-secondary mb-0" style="font-size: 0.74rem;"><i class="bi bi-lock-fill" aria-hidden="true"></i> From your OTR profile (Documents). To change it, update your OTR profile.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label" for="field-user-id">OTR Number <span class="field-label-ta">OTR எண்</span></label>
+                <input type="text" name="user_id" id="field-user-id" class="form-control form-control-sm text-uppercase fw-semibold" placeholder="From your OTR" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label" for="field-exam-centre-top">Preferred Written Exam Centre <span class="field-label-ta">எழுத்து தேர்வுமைய முன்னுரிமை</span></label>
+                <select name="exam_centre_top" id="field-exam-centre-top" class="form-select form-select-sm fw-semibold"><option value="">-- Select District --</option></select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title mt-0">BASIC IDENTITY DETAILS / அடிப்படை அடையாள விவரங்கள்</div>
+          <!-- Row 1: Identity (3 + 3 + 3 + 3 = 12) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Candidate's Full Name (as per SSLC) <span class="field-label-ta">விண்ணப்பதாரரின் முழுப்பெயர் (பத்தாம் வகுப்பு சான்றிதழின்படி)</span></label>
+                <input type="text" name="full_name" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name Changed &amp; Notified in Gazette? <span class="field-label-ta">பெயரை மாற்றி அரசிதழில் அறிவிப்பு செய்துள்ளீரா?</span></label>
+                <select name="name_changed" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Gender <span class="field-label-ta">பாலினம்</span></label>
+                <select name="gender" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="MALE">MALE</option>
+                  <option value="FEMALE">FEMALE</option>
+                  <option value="TRANSGENDER">TRANSGENDER</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Date of Birth (as per SSLC) <span class="field-label-ta">பிறந்த தேதி (பத்தாம் வகுப்பு சான்றிதழின்படி)</span></label>
+                <input type="text" name="dob" class="form-control form-control-sm fw-semibold" placeholder="DD-MM-YYYY" />
+              </div>
+            </div>
+
+            <!-- Row 2: Family Details (4 + 4 + 4 = 12) -->
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Father's Name <span class="field-label-ta">தந்தையின் பெயர்</span></label>
+                <input type="text" name="father_name" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Mother's Name <span class="field-label-ta">தாயாரின் பெயர்</span></label>
+                <input type="text" name="mother_name" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Guardian's Name <span class="field-label-ta">பாதுகாவலரின் பெயர்</span></label>
+                <input type="text" name="guardian_name" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <!-- Row 3: Personal Background (4 + 4 + 4 = 12) -->
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Nationality <span class="field-label-ta">குடியுரிமை</span></label>
+                <input type="text" name="nationality" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Religion <span class="field-label-ta">மதம்</span></label>
+                <select name="religion" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="HINDU">HINDU</option>
+                  <option value="ISLAM">ISLAM</option>
+                  <option value="CHRISTIANITY">CHRISTIANITY</option>
+                  <option value="SIKHISM">SIKHISM</option>
+                  <option value="BUDDHISM">BUDDHISM</option>
+                  <option value="JAINISM">JAINISM</option>
+                  <option value="OTHERS">OTHERS</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Marital Status <span class="field-label-ta">திருமண நிலை</span></label>
+                <select name="marital_status" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="MARRIED">MARRIED</option>
+                  <option value="UNMARRIED">UNMARRIED</option>
+                  <option value="WIDOW / WIDOWER">WIDOW / WIDOWER</option>
+                  <option value="DIVORCEE">DIVORCEE</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 4: Identification Marks & Scout Award (4 + 4 + 4 = 12) -->
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Identification Mark 1 <span class="field-label-ta">அங்கமச்ச அடையாளம் 1</span></label>
+                <input type="text" name="id_mark_1" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Identification Mark 2 <span class="field-label-ta">அங்கமச்ச அடையாளம் 2</span></label>
+                <input type="text" name="id_mark_2" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Recipient of President's Scout / Guide Award? <span class="field-label-ta">குடியரசு தலைவரின் சாரணர் / சாரணியர் விருதைப் பெற்றவரா?</span></label>
+                <select name="scout_award" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <span class="small text-secondary">Step <strong>1</strong> of 7 • Personal Details</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="0">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: COMMUNITY DETAILS & POST PREFERENCE
+           ========================================================= -->
+      <section class="step-pane" data-step="1">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-award text-primary me-2"></i>2. Community Details &amp; Post Preference / வகுப்பு &amp; பதவி முன்னுரிமை</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <div class="sub-group-title mt-0">COMMUNITY DETAILS / வகுப்பு மற்றும் சாதிச்சான்றிதழ் விவரங்கள்</div>
+          <!-- Row 1: 4 columns (3 + 3 + 3 + 3 = 12), Row 2: 3 columns (4 + 4 + 4 = 12) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Possess TN Govt Community Certificate? <span class="field-label-ta">தமிழ்நாடு அரசால் வழங்கப்பட்ட சாதிச்சான்றிதழ் உள்ளதா?</span></label>
+                <select name="has_community_cert" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Community <span class="field-label-ta">வகுப்பு</span></label>
+                <select name="community" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="MOST BACKWARD CLASS (MBC)/DENOTIFIED COMMUNITY (DNC)">MOST BACKWARD CLASS (MBC)/DENOTIFIED COMMUNITY (DNC)</option>
+                  <option value="BACKWARD CLASS (BC)">BACKWARD CLASS (BC)</option>
+                  <option value="BACKWARD CLASS MUSLIM (BCM)">BACKWARD CLASS MUSLIM (BCM)</option>
+                  <option value="SCHEDULED CASTE (SC)">SCHEDULED CASTE (SC)</option>
+                  <option value="SCHEDULED CASTE ARUNTHATHIYAR (SCA)">SCHEDULED CASTE ARUNTHATHIYAR (SCA)</option>
+                  <option value="SCHEDULED TRIBE (ST)">SCHEDULED TRIBE (ST)</option>
+                  <option value="OPEN COMPETITION (OC)">OPEN COMPETITION (OC)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name of the Sub-caste <span class="field-label-ta">சாதி உட்பிரிவின் பெயர்</span></label>
+                <input type="text" name="sub_caste" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Community Certificate Number <span class="field-label-ta">சாதிச்சான்றிதழ் எண்</span></label>
+                <input type="text" name="comm_cert_number" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Issuing Authority Designation <span class="field-label-ta">வழங்கிய அதிகாரியின் பதவி</span></label>
+                <input type="text" name="comm_cert_authority" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Place of Issuance <span class="field-label-ta">வழங்கப்பட்ட இடம்</span></label>
+                <input type="text" name="comm_cert_place" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Date of Issuance <span class="field-label-ta">வழங்கப்பட்ட தேதி</span></label>
+                <input type="text" name="comm_cert_date" class="form-control form-control-sm fw-semibold" placeholder="DD-MM-YYYY" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title">POST PREFERENCE / பதவி முன்னுரிமை</div>
+          <!-- Even 3 columns (4 + 4 + 4 = 12) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Post Preference 1 <span class="field-label-ta">பதவி முன்னுரிமை 1</span></label>
+                <select name="post_pref_1" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="GRADE II POLICE CONSTABLE">GRADE II POLICE CONSTABLE</option>
+                  <option value="FIREMEN">FIREMEN</option>
+                  <option value="JAIL WARDER">JAIL WARDER</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Post Preference 2 <span class="field-label-ta">பதவி முன்னுரிமை 2</span></label>
+                <select name="post_pref_2" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="GRADE II POLICE CONSTABLE">GRADE II POLICE CONSTABLE</option>
+                  <option value="FIREMEN">FIREMEN</option>
+                  <option value="JAIL WARDER">JAIL WARDER</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Post Preference 3 <span class="field-label-ta">பதவி முன்னுரிமை 3</span></label>
+                <select name="post_pref_3" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="GRADE II POLICE CONSTABLE">GRADE II POLICE CONSTABLE</option>
+                  <option value="FIREMEN">FIREMEN</option>
+                  <option value="JAIL WARDER">JAIL WARDER</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="1">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>2</strong> of 7 • Community &amp; Post</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="1">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: COMMUNICATION & PERMANENT ADDRESS
+           ========================================================= -->
+      <section class="step-pane" data-step="2">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-geo-alt text-primary me-2"></i>3. Communication &amp; Permanent Address / முகவரி விவரங்கள்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <div class="sub-group-title mt-0">COMMUNICATION ADDRESS / தொடர்பு முகவரி</div>
+          <!-- Row 1: 6 + 3 + 3 = 12, Row 2: 3 + 9 = 12 -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Full Address <span class="field-label-ta">முழு முகவரி</span></label>
+                <textarea name="comm_address" id="comm_address" class="form-control form-control-sm text-uppercase fw-semibold" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">State / Union Territory <span class="field-label-ta">மாநிலம் / யூனியன் பிரதேசம்</span></label>
+                <input type="text" name="comm_state" id="comm_state" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">District / City <span class="field-label-ta">மாவட்டம் / நகரம்</span></label>
+                <input type="text" name="comm_district" id="comm_district" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Pin Code <span class="field-label-ta">அஞ்சல் குறியீட்டு எண்</span></label>
+                <input type="text" name="comm_pincode" id="comm_pincode" class="form-control form-control-sm fw-semibold" maxlength="6" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-8 col-lg-9">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Jurisdiction Police Station <span class="field-label-ta">தங்கள் வசிப்பிட எல்லைக்கு உட்பட்ட காவல் நிலையம்</span></label>
+                <input type="text" name="comm_police_station" id="comm_police_station" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title d-flex flex-wrap align-items-center justify-content-between gap-2">
+            <span>PERMANENT ADDRESS / நிரந்தர முகவரி</span>
+            <label class="form-check-label small fw-semibold text-dark d-flex align-items-center gap-2 no-print" style="cursor: pointer;">
+              <input type="checkbox" id="chk-same-address" class="form-check-input mt-0" />
+              <span>Same as Communication Address</span>
+            </label>
+          </div>
+
+          <!-- Row 1: 6 + 3 + 3 = 12, Row 2: 3 + 9 = 12 (Mirrors Communication Address) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Full Address <span class="field-label-ta">முழு முகவரி</span></label>
+                <textarea name="perm_address" id="perm_address" class="form-control form-control-sm text-uppercase fw-semibold" rows="2"></textarea>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">State / Union Territory <span class="field-label-ta">மாநிலம் / யூனியன் பிரதேசம்</span></label>
+                <input type="text" name="perm_state" id="perm_state" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">District / City <span class="field-label-ta">மாவட்டம் / நகரம்</span></label>
+                <input type="text" name="perm_district" id="perm_district" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Pin Code <span class="field-label-ta">அஞ்சல் குறியீட்டு எண்</span></label>
+                <input type="text" name="perm_pincode" id="perm_pincode" class="form-control form-control-sm fw-semibold" maxlength="6" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-8 col-lg-9">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Jurisdiction Police Station <span class="field-label-ta">எல்லைக்கு உட்பட்ட காவல் நிலையம்</span></label>
+                <input type="text" name="perm_police_station" id="perm_police_station" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title">CONTACT DETAILS / தொடர்பு விவரங்கள்</div>
+          <!-- Even 2 columns (6 + 6 = 12) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Email ID <span class="field-label-ta">மின்னஞ்சல் முகவரி</span></label>
+                <input type="email" name="email_id" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Mobile Number <span class="field-label-ta">கைபேசி எண்</span></label>
+                <input type="tel" name="mobile_number" class="form-control form-control-sm fw-semibold" maxlength="10" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="2">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>3</strong> of 7 • Address &amp; Contact</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="2">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: EDUCATIONAL QUALIFICATIONS (SSLC & HSC)
+           ========================================================= -->
+      <section class="step-pane" data-step="3">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-mortarboard text-primary me-2"></i>4. Educational Qualifications / கல்வித் தகுதி விவரங்கள்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <div class="sub-group-title mt-0">SSLC DETAILS / பத்தாம் வகுப்பு விவரங்கள்</div>
+          <!-- Row 1: 3 + 6 + 3 = 12, Row 2: 4 + 2 + 2 + 1 + 1 + 2 = 12 -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Certificate Number <span class="field-label-ta">சான்றிதழ் எண்</span></label>
+                <input type="text" name="sslc_cert_no" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name of the School / Institution <span class="field-label-ta">பள்ளி / நிறுவனத்தின் பெயர்</span></label>
+                <input type="text" name="sslc_school" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name of the Board <span class="field-label-ta">வாரியத்தின் பெயர்</span></label>
+                <input type="text" name="sslc_board" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Studied Tamil under Language Part? <span class="field-label-ta">மொழிப் பாடத்தில் தமிழை பயின்றுள்ளீரா?</span></label>
+                <select name="sslc_studied_tamil" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Mode of Study <span class="field-label-ta">பயின்ற முறை</span></label>
+                <select name="sslc_mode" class="form-select form-select-sm fw-semibold">
+                  <option value="REGULAR">REGULAR</option>
+                  <option value="PRIVATE">PRIVATE</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Passed Month &amp; Year <span class="field-label-ta">தேர்ச்சி பெற்ற மாதம் &amp; ஆண்டு</span></label>
+                <input type="text" name="sslc_passed_my" class="form-control form-control-sm text-uppercase fw-semibold" placeholder="MAR-2015" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-1">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Obtained <span class="field-label-ta">பெற்றவை</span></label>
+                <input type="text" name="sslc_obtained_marks" class="form-control form-control-sm fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-1">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Max <span class="field-label-ta">மொத்தம்</span></label>
+                <input type="text" name="sslc_max_marks" class="form-control form-control-sm fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">No. of Attempts <span class="field-label-ta">முயற்சிகள்</span></label>
+                <input type="number" name="sslc_attempts" class="form-control form-control-sm fw-semibold" min="0" />
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title">HSC DETAILS / பன்னிரெண்டாம் வகுப்பு விவரங்கள்</div>
+          <!-- Row 1: 3 + 6 + 3 = 12, Row 2: 3 + 3 + 2 + 2 + 2 = 12 -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Certificate Number <span class="field-label-ta">சான்றிதழ் எண்</span></label>
+                <input type="text" name="hsc_cert_no" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name of the School / Institution <span class="field-label-ta">பள்ளி / நிறுவனத்தின் பெயர்</span></label>
+                <input type="text" name="hsc_school" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Name of the Board <span class="field-label-ta">வாரியத்தின் பெயர்</span></label>
+                <input type="text" name="hsc_board" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Mode of Study in HSC <span class="field-label-ta">பன்னிரெண்டாம் வகுப்பு பயின்ற முறை</span></label>
+                <select name="hsc_mode" class="form-select form-select-sm fw-semibold">
+                  <option value="REGULAR">REGULAR</option>
+                  <option value="PRIVATE">PRIVATE</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Passed Month &amp; Year <span class="field-label-ta">தேர்ச்சி பெற்ற மாதம் &amp; ஆண்டு</span></label>
+                <input type="text" name="hsc_passed_my" class="form-control form-control-sm text-uppercase fw-semibold" placeholder="MAR-2017" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Obtained Marks / Grade <span class="field-label-ta">பெற்ற மதிப்பெண்கள்</span></label>
+                <input type="text" name="hsc_obtained_marks" class="form-control form-control-sm fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Maximum Marks <span class="field-label-ta">அதிகபட்ச மதிப்பெண்கள்</span></label>
+                <input type="text" name="hsc_max_marks" class="form-control form-control-sm fw-semibold" />
+              </div>
+            </div>
+
+            <div class="col-4 col-md-4 col-lg-2">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Number of Attempts <span class="field-label-ta">முயற்சிகளின் எண்ணிக்கை</span></label>
+                <input type="number" name="hsc_attempts" class="form-control form-control-sm fw-semibold" min="0" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="3">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>4</strong> of 7 • Education Details</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="3">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: QUOTAS, BACKGROUND & SPECIAL MARKS
+           ========================================================= -->
+      <section class="step-pane" data-step="4">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-shield-check text-primary me-2"></i>5. Service, Quota &amp; Special Mark Details / இடஒதுக்கீடு &amp; சிறப்பு மதிப்பெண்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <div class="sub-group-title mt-0">TRAINING, EMPLOYMENT &amp; QUOTA ELIGIBILITY</div>
+          <!-- Two even 3-column rows (4 + 4 + 4 = 12 each) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Training at National Fire Service College, Nagpur? <span class="field-label-ta">தேசிய தீயணைப்பு கல்லூரியில் பயிற்சி முடித்துள்ளீரா?</span></label>
+                <select name="fire_training" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Are you employed? <span class="field-label-ta">நீவிர் ஏதேனும் பணிபுரிகின்றீரா?</span></label>
+                <select name="is_employed" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Any criminal case registered against you? <span class="field-label-ta">தங்கள் மீது குற்ற வழக்கு பதியப்பட்டுள்ளதா?</span></label>
+                <select name="criminal_case" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Avail Wards-cum-Dependent Quota? <span class="field-label-ta">சார்ந்துள்ள வாரிசுக்கான இடஒதுக்கீட்டை கோருகிறீரா?</span></label>
+                <select name="wards_quota" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Avail Sports Quota? <span class="field-label-ta">விளையாட்டிற்கான இடஒதுக்கீட்டுப் பயனைப் பெற விரும்புகிறீரா?</span></label>
+                <select name="sports_quota" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Ex-Servicemen / Serving Military / EX-CAPF? <span class="field-label-ta">முன்னாள் இராணுவத்தினரா / மத்திய ஆயுத காவல் படையினரா?</span></label>
+                <select name="ex_servicemen" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title">SPECIAL MARK DETAILS / சிறப்பு மதிப்பெண் விவரங்கள்</div>
+          <!-- Row 1: NCC & NSS (4 + 4 + 4 = 12), Row 2: Sports Special Marks (6 + 6 = 12) -->
+          <div class="row g-3 align-items-stretch">
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Possessing NCC Certificate? <span class="field-label-ta">தேசிய மாணவர் படையின் (NCC) சான்றிதழ் உள்ளதா?</span></label>
+                <select name="has_ncc" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Type of NCC Certificate <span class="field-label-ta">சான்றிதழின் வகை</span></label>
+                <select name="ncc_type" class="form-select form-select-sm fw-semibold">
+                  <option value="">-- Select --</option>
+                  <option value="A">A</option>
+                  <option value="B">B</option>
+                  <option value="C">C</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Possessing NSS Certificate? <span class="field-label-ta">நாட்டு நலப்பணித்திட்டத்தின் (NSS) சான்றிதழ் உள்ளதா?</span></label>
+                <select name="has_nss" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Avail Special Marks for Sports? <span class="field-label-ta">விளையாட்டிற்கான சிறப்பு மதிப்பெண்களைப் பெற விரும்புகிறீரா?</span></label>
+                <select name="sports_special_marks" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Sports / Games Participated <span class="field-label-ta">பங்கு பெற்ற விளையாட்டு</span></label>
+                <input type="text" name="sports_game" class="form-control form-control-sm text-uppercase fw-semibold" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="4">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>5</strong> of 7 • Quotas &amp; Special Marks</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="4">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 6: PSTM DETAILS, EXAM CENTRE & DEBARRED STATUS
+           ========================================================= -->
+      <section class="step-pane" data-step="5">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-translate text-primary me-2"></i>6. PSTM Details &amp; Examination Preference / தமிழ்வழி &amp; தேர்வு விவரங்கள்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <!-- Top Row: 6 + 3 + 3 = 12 -->
+          <div class="row g-3 mb-3 align-items-stretch">
+            <div class="col-12 col-lg-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Claim PSTM (Tamil Medium) Preference? <span class="field-label-ta">தமிழ் பயிற்றுமொழியில் பயின்றதற்கான (PSTM) முன்னுரிமையை கோருகிறீரா?</span></label>
+                <select name="claim_pstm" class="form-select form-select-sm fw-semibold">
+                  <option value="YES">YES</option>
+                  <option value="NO">NO</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Preferred Written Exam Centre <span class="field-label-ta">எழுத்து தேர்வுமைய முன்னுரிமை</span></label>
+                <select name="exam_centre_bottom" id="field-exam-centre-bottom" class="form-select form-select-sm fw-semibold"><option value="">-- Select District --</option></select>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-3">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Ever Debarred by TNGSRP / Agency? <span class="field-label-ta">தேர்வு எழுத தடைசெய்யப்பட்டவரா?</span></label>
+                <select name="is_debarred" class="form-select form-select-sm fw-semibold">
+                  <option value="NO">NO</option>
+                  <option value="YES">YES</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-group-title d-flex align-items-center justify-content-between">
+            <span>Medium of Instruction from Class 1 to Class 10 / 1 முதல் 10-ம் வகுப்பு வரை பயிற்றுமொழி விவரம்</span>
+            <button type="button" id="btn-add-pstm-row" class="no-print btn btn-sm btn-primary py-0 px-2">
+              <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Add Row
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle mb-0" id="pstm-table">
+              <thead class="table-light">
+                <tr class="text-center small">
+                  <th colspan="2">Class / வகுப்பு</th>
+                  <th colspan="2">Year of Study / பயின்ற ஆண்டு</th>
+                  <th rowspan="2">Competent Authority PSTM Cert?</th>
+                  <th rowspan="2">Issuing Authority Designation</th>
+                  <th rowspan="2">Signature, Date &amp; Seal Present?</th>
+                  <th rowspan="2" style="min-width: 210px;">Institution Address / கல்வி நிறுவனத்தின் முகவரி</th>
+                  <th rowspan="2" class="no-print">Act</th>
+                </tr>
+                <tr class="text-center small">
+                  <th style="min-width: 65px;">From</th>
+                  <th style="min-width: 65px;">To</th>
+                  <th style="min-width: 110px;">From</th>
+                  <th style="min-width: 110px;">To</th>
+                </tr>
+              </thead>
+              <tbody id="pstm-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="5">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>6</strong> of 7 • PSTM &amp; Exam Centre</span>
+          <button type="button" class="btn btn-primary fw-semibold px-4 btn-save-next" data-current-step="5">
+            Save &amp; Continue <i class="bi bi-arrow-right ms-1"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 7: DOCUMENTS, FULL APPLICATION PREVIEW & PAYMENT SIMULATION
+           ========================================================= -->
+      <section class="step-pane" data-step="6">
+        <div class="modern-card">
+          <div class="section-title-bar">
+            <h2><i class="bi bi-file-earmark-check text-primary me-2"></i>7. Documents, Full Preview &amp; Payment / ஆவணங்கள், முன்னோட்டம் &amp; கட்டணம்</h2>
+            <span class="badge text-bg-light border text-danger bg-warning step-status-badge fw-600">Unsaved</span>
+          </div>
+
+          <!-- Documents Checklist Table -->
+          <div class="sub-group-title mt-0">LIST OF DOCUMENTS UPLOADED / பதிவேற்றப்பட்ட ஆவணங்களின் பட்டியல்</div>
+          <div class="table-responsive mb-3">
+            <table class="table table-bordered table-sm align-middle mb-0" id="documents-table">
+              <thead class="table-light">
+                <tr class="small">
+                  <th class="text-center" style="width: 48px;">#</th>
+                  <th>Document Name</th>
+                  <th class="text-center" style="width: 130px;">Status</th>
+                  <th class="no-print text-center" style="width: 120px;">Source</th>
+                </tr>
+              </thead>
+              <tbody id="documents-tbody"></tbody>
+            </table>
+          </div>
+
+          <!-- Fee & Payment Status (6 + 6 = 12) -->
+          <div class="row g-3 mb-3 align-items-stretch">
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Examination Fee Payable <span class="field-label-ta">செலுத்த வேண்டிய தேர்வு கட்டணம்</span></label>
+                <input type="text" name="exam_fee" id="field-exam-fee" class="form-control form-control-sm text-uppercase fw-semibold" readonly />
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="field-block h-100 d-flex flex-column justify-content-between">
+                <label class="field-label">Payment Status <span class="field-label-ta">கட்டண நிலை</span></label>
+                <input type="text" name="payment_status" id="field-payment-status" class="form-control form-control-sm fw-semibold" readonly />
+              </div>
+            </div>
+          </div>
+
+          <!-- Important Notes -->
+          <div class="note-box p-3 small lh-base mb-3">
+            <div class="fw-bold text-primary-emphasis mb-2"><i class="bi bi-info-circle-fill me-1"></i>NOTE / குறிப்பு</div>
+            <div class="mb-2">
+              <div class="fw-bold">1. DECLARATION OF PREGNANCY STATUS BY THE CANDIDATE WILL NOT PREJUDICIALLY AFFECT HER RIGHT FOR CONSIDERATION IN THE SELECTION.</div>
+              <div class="text-secondary" lang="ta">மகப்பேறு கால நிலை தொடர்பாக விண்ணப்பதாரர் அளிக்கும் உறுதிமொழியானது இத்தேர்வில் அவரை பரிசீலனை செய்வதை எவ்விதத்திலும் பாதிப்பை ஏற்படுத்தாது.</div>
+            </div>
+            <div class="mb-2">
+              <div class="fw-bold">2. THE CANDIDATE SHOULD ENTER HIS / HER COMMUNITY CORRECTLY. ANY REQUEST FOR CHANGING THE COMMUNITY WILL NOT BE CONSIDERED LATER.</div>
+              <div class="text-secondary" lang="ta">விண்ணப்பதாரர் தனது வகுப்பினை சரியாக உள்ளீடு செய்திடல் வேண்டும். பின்னாளில் தனது வகுப்பினை மாற்றம் செய்திட வேண்டும் என்ற கோரிக்கையானது பரிசீலனைக்கு ஏற்றுக்கொள்ளப்படமாட்டாது.</div>
+            </div>
+            <div class="mb-2">
+              <div class="fw-bold">3. THE CANDIDATE SHOULD ENSURE THE DETAILS GIVEN BY HIM / HER IN THE ONLINE APPLICATION ARE CORRECT BEFORE SUBMISSION.</div>
+              <div class="text-secondary" lang="ta">விண்ணப்பதாரர் இணையவழி விண்ணப்பத்தில் பதிவு செய்துள்ள அனைத்து விவரங்களும் சரியானதுதானா என்பதை விண்ணப்பம் சமர்ப்பிப்பதற்கு முன் உறுதி செய்து கொள்ள வேண்டும்.</div>
+            </div>
+            <div>
+              <div class="fw-bold">4. CERTIFICATES OTHER THAN THE UPLOADED CERTIFICATES WILL NOT BE ACCEPTED BY THE BOARD, AT ANY STAGE OF RECRUITMENT.</div>
+              <div class="text-secondary" lang="ta">பதிவேற்றப்பட்ட சான்றிதழ்களைத் தவிர மற்ற சான்றிதழ்கள், தேர்வின் எந்த நிலையிலும் வாரியத்தால் ஏற்றுக்கொள்ளப்படமாட்டாது.</div>
+            </div>
+          </div>
+
+          <!-- Declaration & Biometrics -->
+          <div class="declaration-box p-3 mb-3">
+            <div class="d-flex align-items-start gap-2">
+              <input type="checkbox" id="chk-declaration" class="form-check-input mt-1 flex-shrink-0" aria-label="I accept the declaration" />
+              <div class="small lh-base">
+                <p class="fw-bold mb-1">
+                  I HEREBY DECLARE THAT THE PARTICULARS FURNISHED BY ME IN THIS APPLICATION ARE TRUE, CORRECT AND COMPLETE TO THE BEST OF MY KNOWLEDGE AND BELIEF. I AM AWARE, IN THE EVENT OF ANY INFORMATION BEING DETECTED FALSE OR INCORRECT OR INCOMPLETE OR INELIGIBLE BEFORE OR AFTER THE EXAMINATION, MY CANDIDATURE WILL BE SUMMARILY REJECTED.
+                </p>
+                <p class="text-secondary mb-0" lang="ta">
+                  இவ்விண்ணப்பத்தில் நான் அளித்துள்ள அனைத்து விவரங்களும் உண்மையானது. சரியானது மற்றும் முழுமையானது என்று என் அறிவுக்கு தெரிந்த வகையில் நம்பகத் தன்மையுடன் தெரிவித்துக்கொள்கிறேன். மேலும் நான் அளித்துள்ள விவரங்கள் பொய்யானது அல்லது தவறானது அல்லது தகுதியற்றது என தேர்வுக்கு முன்னரோ, பின்னரோ கண்டறியப்பட்டால் என்னுடைய விண்ணப்பதாரர் நிலை ரத்து செய்யப்படும் என்பதையும் அறிவேன்.
+                </p>
+              </div>
+            </div>
+
+            <div class="text-center fw-bold small my-3">
+              User ID / பயனர் எண் : <span class="badge text-bg-primary font-monospace fs-6 ms-1" id="declaration-user-id">25CR10256403</span>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-end gap-4 pt-2 border-top">
+              <!-- Thumb Impression -->
+              <div class="d-flex flex-column align-items-start">
+                <div class="media-box is-otr mb-2" style="width: 120px; height: 82px;" title="Left thumb impression from your OTR profile">
+                  <img id="preview-thumb" alt="Left Thumb Impression" class="w-100 h-100 object-fit-contain d-none" />
+                  <div id="placeholder-thumb" class="text-center p-1 text-secondary">
+                    <span class="fw-semibold d-block" style="font-size: 0.68rem;">No thumb on OTR</span>
+                  </div>
+                </div>
+                <div class="small fw-semibold lh-sm">
+                  Left hand thumb impression /<br />
+                  <span lang="ta">இடது கை கட்டை விரல் பதிவு</span>
+                </div>
+              </div>
+
+              <!-- Signature & Date -->
+              <div class="d-flex flex-column align-items-start align-items-sm-end">
+                <div class="media-box is-otr mb-2" style="width: 150px; height: 68px;" title="Signature from your OTR profile">
+                  <img id="preview-sign" alt="Candidate Signature" class="w-100 h-100 object-fit-contain d-none" />
+                  <div id="placeholder-sign" class="text-center p-1 text-secondary">
+                    <span class="fw-semibold d-block" style="font-size: 0.68rem;">No signature on OTR</span>
+                  </div>
+                </div>
+                <div class="text-start text-sm-end small fw-semibold lh-sm">
+                  <div>Signature of the candidate /</div>
+                  <div lang="ta">விண்ணப்பதாரர் கையொப்பம்</div>
+                  <div class="mt-2 d-flex align-items-center justify-content-sm-end gap-2">
+                    <span>Application Submitted Date :</span>
+                    <input type="text" name="submitted_date" class="form-control form-control-sm text-end fw-bold" style="width: 130px;" readonly />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- =========================================================
+               FULL APPLICATION PREVIEW & PAYMENT ACTION PANEL
+               ========================================================= -->
+          <div class="sub-group-title d-flex flex-wrap align-items-center justify-content-between gap-2 no-print">
+            <span><i class="bi bi-eye-fill me-1"></i>FULL APPLICATION PREVIEW / முழு விண்ணப்ப முன்னோட்டம்</span>
+            <button type="button" id="btn-toggle-preview" class="btn btn-sm btn-primary fw-semibold">
+              <i class="bi bi-file-text me-1"></i>Preview Full Application
+            </button>
+          </div>
+
+          <div id="full-preview-wrapper" class="d-none mb-3">
+            <div class="preview-sheet" id="full-preview-container">
+              <!-- Populated dynamically via renderFullApplicationPreview() -->
+            </div>
+
+            <!-- Consent & Proceed to Payment Bar -->
+            <div class="alert alert-primary border-primary-subtle mt-3 mb-0 d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 no-print">
+              <div class="form-check mb-0">
+                <input class="form-check-input" type="checkbox" id="chk-preview-verified" />
+                <label class="form-check-label small fw-semibold text-dark" for="chk-preview-verified">
+                  I have verified the complete application preview above and confirm that no further edits are needed before fee payment.
+                </label>
+              </div>
+              <button type="button" id="btn-open-payment" class="btn btn-success fw-bold px-4 flex-shrink-0">
+                <i class="bi bi-credit-card-2-front me-1"></i>Proceed to Payment (<span id="btn-fee-label">RS. 250 /-</span>)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer no-print">
+          <button type="button" class="btn btn-outline-secondary btn-prev" data-current-step="6">
+            <i class="bi bi-arrow-left me-1"></i> Previous
+          </button>
+          <span class="small text-secondary d-none d-sm-inline">Step <strong>7</strong> of 7 • Preview, Payment &amp; Final Submit</span>
+          <div class="d-flex flex-wrap gap-2">
+            <button type="button" id="btn-footer-preview" class="btn btn-outline-primary fw-semibold px-3">
+              <i class="bi bi-eye me-1"></i>Preview Whole Application
+            </button>
+            <button type="button" id="btn-footer-pay" class="btn btn-success fw-semibold px-4">
+              <i class="bi bi-shield-lock me-1"></i>Proceed for Payment
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </form>
+  </main>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/shared/services.js"></script>
+  <script src="assets/js/shared/otr-directory.js"></script>
+  <script src="assets/js/portal/core.js"></script>
+  <script src="assets/js/portal/application-view.js"></script>
+  <script src="assets/js/portal/application.js"></script>
+  <!-- Demo mode: remove this line to switch off every demo / simulation -->
+  <script src="assets/js/demo/demo.js"></script>
+</body>
+</html>

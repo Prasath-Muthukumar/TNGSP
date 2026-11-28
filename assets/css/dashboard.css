@@ -1,0 +1,87 @@
+/* =====================================================================
+   TNGSRP — Recruitment dashboard (admin/admin.html, admin/superadmin.html)
+   Chart colours are validated for colour-vision deficiency on the white card:
+     ring 1   Applied (blue) | In progress (aqua)
+     stages   Qualified: one blue ramp, stage 1 (light) → stage 5 (dark)
+              Not qualified (orange) · Awaiting / not started (neutral grey)
+     OTR      Active (blue) · Non-payment (orange) · Others (violet)
+   Every value is also printed in the tables beside the charts.
+   ===================================================================== */
+.dash-viz {
+  --dv-surface: #ffffff; --dv-ink: var(--c-text, #152c4a); --dv-ink-2: var(--c-muted, #647a96); --dv-track: #f1f5fa;
+  --dv-app: #257de0; --dv-ip: #00b894;
+  --dv-q1: #84b9f3; --dv-q2: #519ced; --dv-q3: #257de0; --dv-q4: #1b64be; --dv-q5: #0e3d7e;
+  --dv-n: #f47230; --dv-w: #cfd6df;
+  --dv-act: #257de0; --dv-np: #f47230; --dv-oth: #6a4ce2;
+}
+html.hc .dash-viz { --dv-surface: #000; --dv-ink: #fff; --dv-ink-2: #fff; --dv-track: #1c1c1c; --dv-w: #8a8a8a; }
+
+/* fills — SVG only, so the high-contrast mode keeps the colours */
+.dash-viz .a-app { fill: var(--dv-app); } .dash-viz .a-ip { fill: var(--dv-ip); }
+.dash-viz .a-q1 { fill: var(--dv-q1); } .dash-viz .a-q2 { fill: var(--dv-q2); } .dash-viz .a-q3 { fill: var(--dv-q3); }
+.dash-viz .a-q4 { fill: var(--dv-q4); } .dash-viz .a-q5 { fill: var(--dv-q5); }
+.dash-viz .a-n { fill: var(--dv-n); } .dash-viz .a-w { fill: var(--dv-w); }
+.dash-viz .a-act { fill: var(--dv-act); } .dash-viz .a-np { fill: var(--dv-np); } .dash-viz .a-oth { fill: var(--dv-oth); }
+.dash-viz .trk { fill: var(--dv-track); }
+.dash-viz .sw { flex-shrink: 0; vertical-align: -1px; margin-right: .45rem; }
+
+/* KPI tiles */
+.dash-kpi .v { font-variant-numeric: normal; }
+.dash-kpi .nm { font-size: .8rem; font-weight: 600; color: var(--c-navy); margin-top: .2rem; line-height: 1.25; }
+.dash-kpi .xt { font-size: .72rem; color: var(--c-muted); margin-top: .15rem; line-height: 1.25; }
+
+/* sunburst */
+.dash-sun { position: relative; max-width: 340px; margin: 0 auto; }
+.dash-sun svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dash-sun .arc { stroke: var(--dv-surface); stroke-width: 2; stroke-linejoin: round; cursor: pointer; transition: opacity var(--d-fast, .18s) ease; }
+.dash-sun .arc:focus { outline: none !important; }
+.dash-sun .arc:focus-visible { outline: none !important; stroke: var(--dv-ink); stroke-width: 2.5; }
+.dash-sun.hovering .arc:not(.on) { opacity: .4; }
+.dash-sun .c-v { font-weight: 700; fill: var(--dv-ink); text-anchor: middle; }
+.dash-sun .c-l { font-size: 8.5px; fill: var(--dv-ink-2); text-anchor: middle; letter-spacing: .06em; text-transform: uppercase; }
+.dash-tip { position: absolute; z-index: 5; pointer-events: none; min-width: 190px; max-width: 260px; background: #fff; border: 1px solid var(--c-border); border-radius: var(--r-sm, 8px); box-shadow: var(--sh-3); padding: .5rem .7rem; font-size: .78rem; color: var(--c-text); }
+.dash-tip .t { font-weight: 600; line-height: 1.3; }
+.dash-tip .v { font-size: 1.05rem; font-weight: 700; color: var(--c-navy); margin: .1rem 0 .2rem; }
+.dash-tip .r { display: flex; justify-content: space-between; gap: .75rem; color: var(--c-muted); }
+.dash-tip .r b { color: var(--c-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.dash-tip .n { color: var(--c-muted); margin-top: .2rem; }
+
+/* summary + legend beside the chart */
+.dash-sum { margin: 0 0 .75rem; }
+.dash-sum > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; padding: .4rem 0; border-bottom: 1px solid var(--c-border); }
+.dash-sum > div:last-child { border-bottom: 0; }
+.dash-sum dt { font-weight: 500; font-size: .85rem; display: inline-flex; align-items: center; margin: 0; }
+.dash-sum dd { margin: 0; font-weight: 700; color: var(--c-navy); font-variant-numeric: tabular-nums; text-align: right; }
+.dash-sum dd span { display: inline-block; min-width: 3.6rem; font-weight: 500; color: var(--c-muted); font-size: .78rem; }
+.dash-sum .tot dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); }
+.dash-sum .tot dd { font-size: 1.35rem; font-variant-numeric: normal; }
+.dash-legend { list-style: none; margin: 0; padding: .6rem .75rem; background: var(--c-ice); border-radius: var(--r-sm, 8px); font-size: .76rem; color: var(--c-muted); display: grid; gap: .3rem; }
+.dash-legend li { display: flex; align-items: center; }
+.dash-h3 { font-size: .78rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); margin: 1.25rem 0 .25rem; }
+.dash-stages .dash-stg { display: inline-flex; align-items: baseline; font-weight: 600; }
+.dash-viz td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dash-state { display: inline-flex; align-items: center; gap: .3rem; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.dash-state.done { color: var(--c-green); } .dash-state.prog { color: #8a6510; } .dash-state.none { color: var(--c-muted); font-weight: 500; }
+
+/* OTR count */
+.dash-hero .v { font-size: 1.9rem; font-weight: 700; color: var(--c-navy); line-height: 1.1; }
+.dash-hero .l { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: var(--c-muted); font-weight: 500; }
+.dash-seg { display: block; margin: .75rem 0 .5rem; }
+.dash-seg .seg { stroke: var(--dv-surface); stroke-width: 2; }
+.dash-otr { list-style: none; margin: 0; padding: 0; font-size: .85rem; }
+.dash-otr li { display: grid; grid-template-columns: 1fr auto 3.6rem; align-items: baseline; gap: .5rem; padding: .4rem 0; border-bottom: 1px solid var(--c-border); }
+.dash-otr li:last-child { border-bottom: 0; }
+.dash-otr li.sub { padding-left: 1rem; font-size: .8rem; }
+.dash-otr .k { display: inline-flex; align-items: center; font-weight: 500; }
+.dash-otr b { font-weight: 700; color: var(--c-navy); font-variant-numeric: tabular-nums; text-align: right; }
+.dash-otr .p { color: var(--c-muted); font-size: .78rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* phones: the notifications table stacks into one column (portal.css turns .tbl-min rows into cards) */
+@media (max-width: 767.98px) {
+  .dash-notifs tr { grid-template-columns: 1fr; }
+  .dash-notifs td.u-minw-240 { min-width: 0; }
+  .dash-notifs td.num { text-align: left !important; }
+  .dash-notifs .badge { white-space: normal; text-align: left; }
+}
+
+@media print { .dash-viz .card { break-inside: avoid; } .dash-tip { display: none !important; } }

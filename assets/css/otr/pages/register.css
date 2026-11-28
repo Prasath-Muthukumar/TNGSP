@@ -1,0 +1,122 @@
+/* ==========================================================================
+   OTR v2 registration: progress bar on top, one card per step.
+   ========================================================================== */
+.page-main { justify-content: center; }
+.reg { width: 100%; max-width: 640px; padding: 2.5rem 1.25rem 3rem; }
+.reg__head { text-align: center; }
+.reg__title { font-size: var(--fs-xl); font-weight: 700; color: var(--c-navy); letter-spacing: -.01em; }
+.reg__subtitle { margin-top: .35rem; font-size: var(--fs-sm); color: var(--c-muted); }
+
+/* ---------- Progress ---------- */
+.steps { list-style: none; margin: 1.75rem 0 1.5rem; padding: 0; display: flex; }
+.steps__item { flex: 1; position: relative; display: flex; justify-content: center; }
+/* connector to the previous step */
+.steps__item + .steps__item::before {
+  content: ""; position: absolute; top: 16px; right: calc(50% + 22px); left: calc(-50% + 22px);
+  height: 2px; border-radius: 2px; background: var(--c-border-strong);
+}
+.steps__item.is-done + .steps__item::before { background: var(--c-green); }
+.steps__btn {
+  display: flex; flex-direction: column; align-items: center; gap: .4rem;
+  background: none; border: 0; padding: 0; font: inherit; color: var(--c-muted); cursor: default;
+}
+.steps__btn:not(:disabled) { cursor: pointer; }
+.steps__btn:not(:disabled):hover .steps__label { color: var(--c-navy); }
+.steps__dot {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+  font-size: var(--fs-sm); font-weight: 700; background: var(--c-card); border: 2px solid var(--c-border-strong);
+}
+.steps__label { font-size: var(--fs-xs); font-weight: 600; }
+.steps__item.is-current .steps__dot { background: var(--c-navy); border-color: var(--c-navy); color: #fff; box-shadow: 0 0 0 4px rgba(23, 63, 112, .12); }
+.steps__item.is-current .steps__label { color: var(--c-navy); }
+.steps__item.is-done .steps__dot { background: var(--c-green); border-color: var(--c-green); color: #fff; font-size: 0; }
+.steps__item.is-done .steps__dot::before { content: "\F26E"; font-family: "bootstrap-icons"; font-size: 1rem; }
+.steps__item.is-done .steps__label { color: var(--c-text); }
+
+/* ---------- Card ---------- */
+.reg-card {
+  background: rgba(255, 255, 255, 0.842); border: 1px solid var(--c-border); border-radius: var(--r-lg);
+  box-shadow: var(--sh-3); padding: 2rem 2rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+.reg-card__eyebrow { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--c-gold); }
+.reg-card__title { margin-top: .2rem; font-size: var(--fs-lg); font-weight: 700; color: var(--c-navy); }
+.reg-card__title:focus { box-shadow: none; }
+.reg-card__foot {
+  display: flex; justify-content: space-between; gap: .75rem;
+  margin-top: .25rem; padding-top: 1.25rem; border-top: 1px solid var(--c-border);
+}
+.reg-card__foot .btn--primary { min-width: 150px; margin-left: auto; }
+.step { display: flex; flex-direction: column; gap: 1.15rem; animation: step-in .2s ease-out; }
+@keyframes step-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+
+/* ---------- e-KYC card ---------- */
+.kyc {
+  position: relative; display: flex; gap: 1rem; padding: 1rem;
+  border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--c-ice);
+}
+.kyc__photo {
+  width: 76px; height: 92px; flex: none; border-radius: var(--r-sm); overflow: hidden;
+  display: grid; place-items: center; background: var(--c-card); border: 1px solid var(--c-border);
+  color: var(--c-border-strong); font-size: 2.2rem;
+}
+.kyc__photo img { width: 100%; height: 100%; object-fit: cover; }
+.kyc__data { flex: 1; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 1rem; }
+.kyc__data dt { font-size: var(--fs-xs); color: var(--c-muted); }
+.kyc__data dd { margin: 0; font-size: var(--fs-sm); font-weight: 600; }
+.kyc__wide { grid-column: 1 / -1; }
+.kyc__badge {
+  position: absolute; top: .75rem; right: .75rem; display: inline-flex; align-items: center; gap: .3rem;
+  font-size: var(--fs-xs); font-weight: 600; color: var(--c-green);
+}
+
+/* ---------- Consent ---------- */
+.consent { padding: .9rem 1rem; border: 1px solid var(--c-border); border-radius: var(--r-md); }
+.consent:has(.is-invalid) { border-color: var(--c-red); }
+.consent__more { margin: .6rem 0 0 1.75rem; font-size: var(--fs-xs); color: var(--c-muted); }
+.consent__more summary { cursor: pointer; color: var(--c-blue); font-weight: 600; width: max-content; }
+.consent__more p { margin-top: .5rem; line-height: 1.55; }
+
+.is-finished .steps, .is-finished .reg-card__foot { display: none; }
+.is-finished .reg-card { margin-top: 1.75rem; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 560px) {
+  .reg { padding: 1.5rem .75rem 2rem; }
+  .reg-card { padding: 1.5rem 1.15rem 1.15rem; }
+  .kyc { flex-direction: column; }
+  .kyc__badge { position: static; order: -1; }
+  .reg-card__foot .btn--primary { min-width: 0; flex: 1; }
+}
+
+/* File reference number, shown part by part */
+.ref-box { width: 100%; padding: .9rem 1rem; border: 1px solid var(--c-border); border-radius: var(--r-md); background: var(--c-page); display: flex; flex-direction: column; gap: .7rem; }
+.ref-box__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .3rem .75rem; }
+.ref-box__top .done__ref-label { width: 100%; }
+.ref-box__value { font-family: Consolas, "Courier New", monospace; font-size: 1.05rem; font-weight: 700; letter-spacing: .05em; color: var(--c-navy); }
+.ref-parts { display: flex; justify-content: center; gap: .4rem; flex-wrap: wrap; }
+.ref-part { display: flex; flex-direction: column; align-items: center; min-width: 64px; padding: .35rem .6rem; border-radius: var(--r-sm); background: var(--c-card); border: 1px solid var(--c-border); }
+.ref-part strong { font-family: Consolas, monospace; color: var(--c-navy); }
+.ref-part small { font-size: .6875rem; color: var(--c-muted); }
+.kyc__data dt { white-space: nowrap; }
+
+
+
+ .bg-sec{
+      position: fixed;
+      top: 80%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80%;
+      object-fit: cover;
+      filter: saturate(0) blur(3px);
+      opacity: 5%;
+      z-index: -1;  
+      animation: bgAnimation 60s linear infinite;
+    }
+    @keyframes bgAnimation {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+      5% { transform: translate(-50%, -50%) scale(1.2); opacity: 20%; }
+      100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+    }
